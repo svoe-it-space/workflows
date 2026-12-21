@@ -1,4 +1,4 @@
-// Run from a student repository root: node check.mjs
+// Запускається з кореня репозиторію сайту: node check.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
@@ -10,7 +10,7 @@ const walk = (dir) =>
     return e.isDirectory() ? walk(path) : [path];
   });
 
-// The web firebaseConfig apiKey is public by design, so it is not listed here.
+// apiKey із вебналаштувань firebaseConfig публічний за задумом, тому його тут немає.
 const secrets = [
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, 'приватний ключ'],
   [/\bsk-[A-Za-z0-9_-]{32,}/, 'секретний API-ключ'],

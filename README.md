@@ -1,5 +1,5 @@
-# Shared workflows
+# Спільні workflows
 
-`site.yml` checks a student site (links, titles, HTML, leaked keys) and publishes `site/` to
-GitHub Pages. Every site calls it from `.github/workflows/publish.yml`, so a change here affects
-all sites on their next push.
+`site.yml` перевіряє сайт учасника (посилання, заголовки, HTML, випадково додані ключі) і публікує
+папку `site/` на GitHub Pages. Кожен сайт викликає його з `.github/workflows/publish.yml`, тому зміна
+тут вплине на всі сайти після їхнього наступного push.

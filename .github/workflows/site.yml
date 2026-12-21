@@ -1,9 +1,10 @@
-name: Check and publish a student site
+name: Перевірка та публікація сайту
 on:
   workflow_call:
 
 jobs:
   check:
+    name: Перевірка
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -16,12 +17,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: Links, titles and secrets
+      - name: Посилання, заголовки та секрети
         run: node .svoe/check.mjs
-      - name: HTML errors
+      - name: Помилки HTML
         run: npx --yes html-validate@11 --config .svoe/htmlvalidate.json "site/**/*.html"
 
   publish:
+    name: Публікація
     needs: check
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.is_template
     runs-on: ubuntu-latest
@@ -38,7 +40,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
         id: pages
-      - name: Fill in the site address and build the sitemap
+      - name: Адреса сайту та sitemap
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
