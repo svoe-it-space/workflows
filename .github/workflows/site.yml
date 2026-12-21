@@ -20,7 +20,10 @@ jobs:
       - name: Посилання, заголовки та секрети
         run: node .svoe/check.mjs
       - name: Помилки HTML
-        run: npx --yes html-validate@11 --config .svoe/htmlvalidate.json "site/**/*.html"
+        # google*.html: ???? ????????????? Google Search Console, ???? ?? ???????????
+        run: |
+          echo "google*.html" > .htmlvalidateignore
+          npx --yes html-validate@11 --config .svoe/htmlvalidate.json "site/**/*.html"
 
   publish:
     name: Публікація
@@ -50,7 +53,7 @@ jobs:
             {
               echo '<?xml version="1.0" encoding="UTF-8"?>'
               echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-              (cd site && find . -name '*.html' ! -name '404.html' | sort) | while read -r page; do
+              (cd site && find . -name '*.html' ! -name '404.html' ! -name 'google*.html' | sort) | while read -r page; do
                 path="${page#./}"
                 path="${path%index.html}"
                 echo "  <url><loc>$url/$path</loc></url>"

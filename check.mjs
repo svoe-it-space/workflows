@@ -30,7 +30,7 @@ for (const file of walk('.')) {
 
 if (!existsSync('site/index.html')) problems.push('немає файлу site/index.html');
 
-for (const file of existsSync('site') ? walk('site').filter((f) => f.endsWith('.html')) : []) {
+for (const file of existsSync('site') ? walk('site').filter((f) => f.endsWith('.html') && !/google[0-9a-f]+\.html$/.test(f)) : []) {
   const html = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
   if (!/<html[^>]*\slang=/i.test(html)) problems.push(`${file}: немає lang у тегу <html>`);
   if (!/<title>\s*[^<\s]/i.test(html)) problems.push(`${file}: немає заголовка <title>`);
