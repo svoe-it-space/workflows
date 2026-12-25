@@ -1,0 +1,49 @@
+name: Тести та випуск
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Тести
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Тести перевірок
+        run: node --test
+      - name: Помилки у файлах workflows
+        uses: docker://rhysd/actionlint:1.7.7
+        with:
+          args: -shellcheck= -color
+      - uses: actions/checkout@v7
+        with:
+          repository: svoe-it-space/template-personal-website
+          path: .template
+      - name: Шаблон сайту проходить перевірки
+        working-directory: .template
+        run: |
+          node ../check.mjs
+          npx --yes html-validate@11 --config ../htmlvalidate.json "site/**/*.html"
+
+  release:
+    name: Оновити v1
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+    steps:
+      - uses: actions/checkout@v7
+      - name: Перенести мітку v1 на перевірену версію
+        run: |
+          git tag --force v1
+          git push --force origin refs/tags/v1
