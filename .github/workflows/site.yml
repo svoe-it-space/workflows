@@ -20,7 +20,7 @@ jobs:
       - name: Посилання, заголовки та секрети
         run: node .svoe/check.mjs
       - name: Помилки HTML
-        # google*.html: ???? ????????????? Google Search Console, ???? ?? ???????????
+        # google*.html: файл підтвердження Google Search Console, його не перевіряємо
         run: |
           echo "google*.html" > .htmlvalidateignore
           npx --yes html-validate@11 --config .svoe/htmlvalidate.json "site/**/*.html"
